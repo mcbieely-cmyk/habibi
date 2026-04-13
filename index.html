@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TJKT · tech lab</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0c111d 0%, #121828 100%);
+      color: #e9f1fc;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    /* smooth container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: rgba(18, 25, 40, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(74, 144, 226, 0.2);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+    }
+
+    /* header teknologi */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+      padding-bottom: 1.8rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      color: #00f0ff;
+      filter: drop-shadow(0 0 10px cyan);
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #ffffff, #a0e9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .header h1 span {
+      font-weight: 300;
+      background: none;
+      -webkit-text-fill-color: #7f8fa6;
+      font-size: 1.8rem;
+    }
+
+    .badge-tjkt {
+      background: #0f172f;
+      border: 1px solid #2a80e0;
+      border-radius: 60px;
+      padding: 0.5rem 1.8rem;
+      font-weight: 500;
+      box-shadow: 0 0 15px #2a80e055;
+      color: #b0f0ff;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* grid materi utama */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: rgba(12, 20, 35, 0.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(64, 128, 255, 0.25);
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #4aaaff;
+      box-shadow: 0 25px 35px -8px #0044ff80, 0 0 0 2px #2f6fdf3f inset;
+    }
+
+    .card-icon {
+      font-size: 2.3rem;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, #1d2b4b, #101a30);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      border: 1px solid #3980f0;
+      color: #6ed6ff;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      border-left: 4px solid #2aa0f0;
+      padding-left: 0.7rem;
+    }
+
+    .cmd-line {
+      background: #0b0f1c;
+      padding: 0.6rem 1rem;
+      border-radius: 14px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      border: 1px solid #2f4f7f;
+      color: #b9efff;
+      margin: 0.7rem 0;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 0 #1a253b;
+    }
+
+    .cmd-line i {
+      color: #ffd966;
+    }
+
+    .ip-badge {
+      background: #11314e;
+      border-radius: 30px;
+      padding: 0.25rem 1rem;
+      display: inline-block;
+      font-family: monospace;
+      font-weight: 600;
+      border: 1px solid #2b9aff;
+      color: #a0dbff;
+    }
+
+    .voltage-value {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #fde16d;
+      text-shadow: 0 0 8px orange;
+    }
+
+    .small-desc {
+      font-size: 0.9rem;
+      color: #a0b8d4;
+    }
+
+    /* tabel profesi — keren */
+    .profesi-section {
+      margin-top: 3rem;
+      background: #0c1425dd;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      border: 1px solid #2f6faf;
+      backdrop-filter: blur(4px);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .section-title i {
+      color: #ffbb3e;
+      font-size: 2.2rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 20px;
+      border: 1px solid #284a77;
+      background: #0a102080;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th {
+      background: #10233e;
+      font-weight: 500;
+      font-size: 1.1rem;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      color: #b0e5ff;
+      border-bottom: 2px solid #2f80ed;
+    }
+
+    td {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid #1e3456;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr:hover td {
+      background: #142a4baa;
+      transition: 0.15s;
+    }
+
+    .profesi-icon {
+      margin-right: 10px;
+      color: #3ea0ff;
+      width: 24px;
+      text-align: center;
+    }
+
+    /* IP kelas dan voltase interaktif */
+    .ip-detail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+    }
+
+    .power-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .power-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #2f4b70;
+      padding: 8px 0;
+    }
+
+    .virt-apps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .virt-tag {
+      background: #17263f;
+      border-radius: 40px;
+      padding: 5px 16px;
+      font-size: 0.9rem;
+      border: 1px solid #3c79c0;
+      color: #b7e1ff;
+    }
+
+    .virt-tag i {
+      margin-right: 5px;
+      color: #37d7b2;
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      color: #7f98c4;
+      border-top: 1px dashed #2b4870;
+      padding-top: 2rem;
+      font-size: 0.95rem;
+    }
+
+    /* command line mini demo */
+    .cmd-windows {
+      background: #1b2335;
+      border-radius: 20px;
+      padding: 1.2rem;
+      margin: 1rem 0 0;
+      border: 1px solid #3b66a0;
+      font-family: monospace;
+    }
+
+    .cmd-windows p {
+      margin: 6px 0;
+    }
+
+    .cmd-prompt {
+      color: #b8ffb0;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .container {
+        padding: 1.5rem;
+      }
+      .header h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER keren dengan icon -->
+    <div class="header">
+      <div class="logo-area">
+        <i class="fas fa-microchip logo-icon"></i>
+        <h1>TJKT <span>· digital canvas</span></h1>
+      </div>
+      <div class="badge-tjkt">
+        <i class="fas fa-terminal" style="margin-right: 8px;"></i> teknik komputer & telekomunikasi
+      </div>
+    </div>
+
+    <!-- 4 MATERI UTAMA dalam grid (sesuai permintaan) -->
+    <div class="materi-grid">
+      
+      <!-- 1. CMD (Command Prompt) -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-terminal"></i></div>
+        <h3>CMD · command prompt</h3>
+        <div class="cmd-line"><i class="fas fa-chevron-right"></i> C:\Users\TJKT&gt; ipconfig</div>
+        <div class="cmd-line"><i class="fas fa-chevron-right"></i> C:\&gt; ping google.com -t</div>
+        <div class="cmd-line"><i class="fas fa-chevron-right"></i> C:\&gt; netstat -an | find "LISTEN"</div>
+          <div class="cmd-line"><i class="fas fa-chevron-right"></i> C:\&gt; ping(alamat_ip/domain)</div>
+          <div class="cmd-line"><i class="fas fa-chevron-right"></i> C:\&gt; tracert(domain)</div>
+          <div class="cmd-line"><i class="fas fa-chevron-right"></i> C:\&gt; cls</div>
+          <div class="cmd-line"><i class="fas fa-chevron-right"></i> C:\&gt; exit(keluar dari CMD)</div>
+        <div class="cmd-windows">
+          <p><span class="cmd-prompt">📌 instruksi dasar:</span>  cd, dir, mkdir, ipconfig, systeminfo</p>
+          <p><span style="color: #98c1ff;">//  perintah jaringan & manajemen file </span></p>
+        </div>
+      </div>
+
+      <!-- 2. IP ADDRESS -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>IP address</h3>
+        <div class="ip-badge"><i class="fas fa-globe"></i> IPv4: 192.168.1.1/24</div>
+        <div class="ip-badge" style="margin-top:6px;"><i class="fas fa-globe"></i> IPv6: 2001:db8::1</div>
+        <div class="ip-detail">
+          <span class="ip-badge">kelas A</span>
+          <span class="ip-badge">10.10.0.1</span>
+          <span class="ip-badge">netmask 255.0.0.0</span>
+          <span class="ip-badge">kelas B</span>
+          <span class="ip-badge"></span>
+          <span class="ip-badge">netmask 255.255.0.0</span>
+          <span class="ip-badge">kelas C</span>
+          <span class="ip-badge">192.168.0.1</span>
+          <span class="ip-badge">netmask 255.255.255.0</span>
+          <span>kelas D</span>
+          <span></span>
+          <span>kelas E</span>
+          <span></span>
+        </div>
+        <p style="margin-top: 10px"><i class="fas fa-diagram-project" style="color:#4fc3ff;"></i> loopback: 127.0.0.1 · localhost</p>
+        <p style="color: #90b0f0;"><i class="far fa-address-card"></i> gateway: 192.168.1.1</p>
+      </div>
+
+      <!-- 3. Voltase & Watt perangkat -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-bolt"></i></div>
+        <h3>voltase & watt</h3>
+        <div style="display: flex; align-items: baseline; gap: 15px; flex-wrap: wrap;">
+          <span class="voltage-value">220V</span>
+          <span style="color: #bbb;">/</span>
+          <span style="font-size: 1.7rem; font-weight: 300;">50W - 1200W</span>
+        </div>
+        <ul class="power-list">
+          <li><span><i class="fas fa-laptop"></i> charger</span> <strong>5.0v · 10.0W</strong></li>
+          <li><span><i class="fas fa-plug"></i> TV(TCL)</span> <strong>220V · 50W</strong></li>
+          <li><span><i class="fas fa-wifi"></i> Setrika(Philips)</span> <strong>220V · 350W</strong></li>
+          <li><span><i class="fas fa-server"></i> Kulkas(LG)</span> <strong>220V · 60-90W</strong></li>
+          <li><span><i class="fas fa-server"></i> Rice cooker(Advance digitals)</span> <strong>220V · 400W</strong></li>
+          <li><span><i class="fas fa-server"></i> Rice cooker(Miyako)</span> <strong>220V · 300W</strong></li>
+          <li><span><i class="fas fa-server"></i> Mesin Cuci(sharp)</span> <strong>220V · 275W</strong></li>
+          <li><span><i class="fas fa-server"></i> Handphone(Realme(</span> <strong>5V · 10-20W</strong></li>
+        </ul>
+        <p class="small-desc"><i class="fas fa-calculator"></i> daya = tegangan × arus (P = V · I)</p>
+      </div>
+
+      <!-- 4. APLIKASI VIRTUAL -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-cubes"></i></div>
+        <h3>aplikasi virtual</h3>
+        <div class="virt-apps">
+          <span class="virt-tag"><i class="fab fa-microchip"></i> VirtualBox</span>
+          <span class="virt-tag"><i class="fab fa-vmware">Cara kerja VitualBox</i>
+          <li>virtualisasi penih (full Virtualization):membuat mesin virtual(vm) yang meniru perangkat keras fisik.</li>
+          <li>Alokasi sumber daya:saat vm dibuat,virtual box meminjam ramcore prosesor,dan ruang harddisk</li>
+          <li>Hardware Virtual:menyediakan cpu,ram,kartu jaringan,dan harddisk virtual(file.udi)yang dikenali oleh os tamu.</li>
+          <li>isolasi:Aktivitas didalam vm terpisah dari host.</li>
+          <li>interaksi:mendukung shared folders,shared clipboard,dan drag-and drop antara host dan tamu</li></span>
+          <span class="virt-tag"><i class="fab fa-vmware">Fungsi dan Kegunaan</i>
+          <li>menjalankan banyak OS</li>
+          <li>uji coba aman(sandbox)</li>
+          <li>pengembangan lintas platfrom</li>
+          <li>simulasi jaringan</li></span>
+          <span class="virt-tag"><i class="fab fa-vmware">Konfigurasi Dasar VirtualBox</i>
+          <li>pembuatan vm</li>
+          <li>alokasi HardWare</li>
+          <li>pengaturan jaringan</li>
+          <li>snapshot</li>
+          <li>dukungan USB</li></span>
+          <span class="virt-tag"><i class="fas fa-VMware">Manfaat</i>
+          <li>Efisiensi Biaya:satu fisik mesin bisa menggantikan banyak komputer.</li>
+          <li>Keamanan:lingkungan terisolasi melindungi host dsri malware diguest.</li>
+          <li>Grafis dan Fleksibel:opensource,ringa ,dan mendukung berbagai os</li></span>
+          <span class="virt-tag"><i class="fas fa-cloud"></i>VMware</span>
+          <span class="virt-tag"><i class="fas fa-docker">Cara kerja VMware</i>
+          <li>Hypervisor (lapisan software):Duduk diantara perangkat keras fisik(host) dan sistem operasi virtual guest</li>
+          <li>Abstraksi Hardware:Hypervisor memecah sumber daya fisik-cpu,ram,storage,dan network -menjadi komponen virtual.</li>
+          <li>Isolasi:setiap vm  berjalan secara independen dan terisolasi.</li>
+          <li>jenis:A dan Type -1 (bare-metal seperti ESN) yang langsunh dihardware,dan type-2(wrokstation/player)yang diatas os host.</li></span>
+          <span class="virt-tag"><i class="fas fa-windows">Fungsi dan Kegunaan</i> <li>konsolitasi server</li>
+          <li>menjalankan banyak os</li>
+          <li>pengujian & pengembangan (Devitest)</li>
+          <li>Disaster Recovery</li></span>
+          <span class="virt-tag"><i class="fas fa-microchip">Konfigurasi Dasar VMware</i> 
+          <li>instalasi Hypervisor</li>
+          <li>konfigurasi jaringan(mengatur ip management,Virtual Swithches,dan Vian)</li>
+          <li>membuat Data store</li>
+          <li>pembuatan vm</li>
+          <li>pengaturan lanjutan</li>
+          <li>instalasi VMware Tools</li></span>
+          <span class="virt-tag"><i class="fas fa-microchip">manfaat VMware</i> 
+          <li>penghematan biaya</li>
+          <li>peringatan efisiensi & utilisasi</li>
+          <li>fleksibilitas & skalabilitas</li>
+          <li>Keamanan isolasi antar vm melindungi sistem dari penyebaran malware</li>
+          <li>uptime tinggi</li></span>
+        </div>
+        <p style="margin-top: 1.2rem; border-left: 2px solid #2266cc; padding-left: 12px;">
+          <i class="fas fa-link"></i> virtualisasi OS, container, dan emulasi jaringan
+        </p>
+      </div>
+    </div>
+      <!-- Tabel Profesi TI (versi baru) -->
+<div class="profesi-section">
+  <div class="section-title">
+    <i class="fas fa-briefcase"></i>
+    <span>Profil Profesi Teknologi Informasi</span>
+    <span style="font-size: 0.9rem; background: #1e3450; padding: 5px 15px; border-radius: 30px; margin-left: auto;">12 Peluang Karir & Bisnis</span>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th><i class="fas fa-user-tie profesi-icon"></i>Profesi</th>
+          <th><i class="fas fa-tasks profesi-icon"></i>Deskripsi Singkat</th>
+          <th><i class="fas fa-briefcase profesi-icon"></i>Contoh Pekerjaan</th>
+          <th><i class="fas fa-chart-line profesi-icon"></i>Peluang Usaha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><i class="fas fa-video profesi-icon"></i> Konten Kreator</td>
+          <td>Membuat materi digital (video, artikel, infografis) untuk media sosial dan platform edukasi</td>
+          <td>Content writer, video editor, social media specialist, YouTuber, podcaster</td>
+          <td>Jasa pembuatan konten promosi, channel edukasi tech, dropshipping konten, afiliasi produk</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-paint-brush profesi-icon"></i> Desain Grafis</td>
+          <td>Merancang elemen visual untuk branding, cetak, dan media digital</td>
+          <td>Graphic designer, illustrator, packaging designer, layouter, retoucher foto</td>
+          <td>Buka jasa desain logo, undangan, kaos, stiker, template sosial media, hingga cetak sablon</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-mobile-alt profesi-icon"></i> Desain UI/UX</td>
+          <td>Merancang antarmuka dan pengalaman pengguna agar aplikasi/web mudah dipakai</td>
+          <td>UI designer, UX researcher, interaction designer, product designer</td>
+          <td>Konsultasi startup, jasa wireframe & prototyping, usability testing, desain aplikasi custom</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-code profesi-icon"></i> Pengembang Software</td>
+          <td>Mengembangkan aplikasi desktop dan sistem enterprise</td>
+          <td>Software engineer, desktop dev (Java, C#, Python), system analyst, QA tester</td>
+          <td>Membangun aplikasi kasir, sistem gudang, inventaris, atau ERP untuk UKM</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-mobile profesi-icon"></i> Pengembang App Mobile</td>
+          <td>Membuat aplikasi untuk iOS/Android (native atau cross-platform)</td>
+          <td>Android dev, iOS dev, Flutter dev, React Native dev, mobile tech lead</td>
+          <td>Jasa buat aplikasi toko online, absensi, e-learning, atau startup mobile sendiri</td>
+        </tr>
+        <tr>
+          <td><i class="fab fa-html5 profesi-icon"></i> Pengembang Web</td>
+          <td>Membangun website dan aplikasi berbasis browser</td>
+          <td>Frontend dev, backend dev, fullstack dev, WordPress specialist, e-commerce dev</td>
+          <td>Freelance bikin website perusahaan, toko online (Shopify/Laravel), jasa maintenance web</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-gamepad profesi-icon"></i> Pengembang Game</td>
+          <td>Merancang dan memprogram game untuk PC, konsol, atau mobile</td>
+          <td>Game programmer, level designer, game artist, Unity/Unreal developer, game tester</td>
+          <td>Bikin game edukasi, game casual ber-iklan, jasa asset 2D/3D, atau rilis game di Play Store</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-chart-simple profesi-icon"></i> Internet Marketer</td>
+          <td>Menjalankan pemasaran digital (SEO, iklan berbayar, email, media sosial)</td>
+          <td>SEO specialist, SEM specialist, social media ads manager, email marketer, affiliate manager</td>
+          <td>Jasa kelola iklan Google/FB, audit SEO, jasa email blast, reseller tool marketing</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-database profesi-icon"></i> Analisis Basis Data</td>
+          <td>Mengelola, membersihkan, dan menganalisis data untuk pengambilan keputusan</td>
+          <td>Data analyst, database administrator (DBA), business intelligence analyst, data warehousing</td>
+          <td>Jasa dashboard penjualan, laporan bisnis, konsolidasi data UKM, analisis pelanggan</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-headset profesi-icon"></i> Konsultan TI</td>
+          <td>Memberikan saran strategis teknologi untuk efisiensi dan transformasi digital</td>
+          <td>IT consultant, system integrator, solution architect, digital transformation advisor</td>
+          <td>Konsultasi migrasi cloud, otomatisasi kantor, pemilihan software, keamanan data dasar</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-shield-haltered profesi-icon"></i> Konsultan Keamanan Jaringan</td>
+          <td>Mengaudit, menguji, dan meningkatkan keamanan infrastruktur jaringan</td>
+          <td>Network security analyst, penetration tester, security auditor, SOC analyst</td>
+          <td>Jasa penetration testing, audit keamanan wifi, pelatihan cybersecurity UMKM, instalasi firewall</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-rocket profesi-icon"></i> Pebisnis E-commerce & Proyek Startup</td>
+          <td>Mengelola bisnis online dan membangun startup teknologi dari nol</td>
+          <td>E-commerce owner, startup founder, product manager, business development, venture builder</td>
+          <td>Buka toko online (fashion, elektronik, digital produk), akselerator startup, jasa MVP development</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+      
+
+      <div style="margin-top: 1.5rem; font-style: italic; opacity: 0.8;">
+        <i class="fas fa-certificate" style="color: gold;"></i> kompetensi TJKT mencakup penguasaan command line, pengalamatan IP, manajemen daya, dan virtualisasi.
+      </div>
+    </div>
+
+    <!-- komponen tambahan : IP, Voltase contoh lain  -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; justify-content: space-between;">
+      <div style="background: #101a2b; border-radius: 24px; padding: 1rem 2rem 1rem 1.5rem; border: 1px solid #2c5070;">
+        <i class="fas fa-ethernet" style="color: #3db4f2;"></i> <strong>IP addressing</strong> · subnet mask <code style="background:#010a14; padding:4px 8px; border-radius:12px;">/27 = 255.255.255.224</code>
+      </div>
+      <div style="background: #101a2b; border-radius: 24px; padding: 1rem 2rem; border: 1px solid #a06b2c;">
+        <i class="fas fa-charging-station" style="color: #f7b731;"></i> <strong>Daya</strong> · monitor 220V 0.8A  = 176W 
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+      <i class="fas fa-copyright"></i> 2025 · modul TJKT terintegrasi — command line, IP, voltase, virtualisasi, dan tabel profesi 
+      <span style="display: block; margin-top: 10px; color: #3f6690;">
+        <i class="fas fa-server"></i>  instruksi CMD tersedia  <i class="fas fa-ip"></i>   IP addres  <i class="fas fa-bolt"></i>   volt/watt  <i class="fas fa-cube"></i>   aplikasi virtual  <i class="fas fa-table"></i>   profesi
+      </span>
+    </div>
+  </div>
+</body>
+</html>
